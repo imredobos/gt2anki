@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Google Translate to Anki</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 15px/1.5 system-ui, sans-serif;
+      }
+      body {
+        max-width: 34rem;
+        margin: 2.5rem auto;
+        padding: 0 1.25rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 0.25rem;
+      }
+      h2 {
+        font-size: 1rem;
+        margin: 2rem 0 0.5rem;
+      }
+      label {
+        display: block;
+        margin-top: 1rem;
+        font-weight: 600;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+      }
+      input,
+      select {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 0.25rem;
+        padding: 0.45rem 0.6rem;
+      }
+      button {
+        padding: 0.4rem 0.9rem;
+        margin-right: 0.5rem;
+      }
+      .hint {
+        color: GrayText;
+        font-size: 0.9rem;
+        margin: 0.25rem 0 0;
+      }
+      #connection {
+        margin: 0.75rem 0 0;
+        padding: 0.6rem 0.8rem;
+        border-radius: 0.5rem;
+        border: 1px solid;
+      }
+      #connection.ok {
+        border-color: #1e8e3e;
+      }
+      #connection.down {
+        border-color: #b3261e;
+      }
+      #waiting {
+        padding-left: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Google Translate to Anki</h1>
+    <p class="hint">Press “Anki” under a translation on translate.google.com, or ⌥S, to save it as a card.</p>
+
+    <p id="connection" role="status">Checking Anki…</p>
+
+    <label for="deck">Deck</label>
+    <input id="deck" list="decks" autocomplete="off" />
+    <datalist id="decks"></datalist>
+    <p class="hint">Created in Anki if it does not exist yet.</p>
+
+    <label for="model">Note type</label>
+    <select id="model"></select>
+    <p class="hint">The front goes in the first field, the back in the second.</p>
+
+    <label for="front">Front of the card</label>
+    <select id="front"></select>
+    <p class="hint">
+      When a translation involves this language, that side goes on the front, whichever way you translated.
+      Other translations keep what you typed on the front.
+    </p>
+
+    <h2 id="waiting-title">Waiting for Anki</h2>
+    <p class="hint" id="waiting-empty">Nothing is waiting.</p>
+    <ol id="waiting"></ol>
+    <p>
+      <button id="send" type="button">Send now</button>
+      <button id="clear" type="button">Clear</button>
+    </p>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

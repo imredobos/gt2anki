@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Google Translate to Anki",
+  "version": "1.0.0",
+  "description": "Save the word you just translated in Google Translate as an Anki card.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://translate.google.com/*"],
+      "js": ["src/extract.js", "src/fresh.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Google Translate to Anki"
+  }
+}
